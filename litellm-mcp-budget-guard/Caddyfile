@@ -1,0 +1,6 @@
+{$LLM_DOMAIN} {
+  encode zstd gzip
+  reverse_proxy litellm:4000 {
+    flush_interval -1
+  }
+}

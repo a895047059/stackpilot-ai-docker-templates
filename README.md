@@ -1,60 +1,49 @@
-# NodeBudget — Production Self-Hosted AI & n8n Docker Compose Templates (2026)
+# NodeBudget — Production Self-Hosted AI Agent, LiteLLM, MCP & n8n Docker Templates (2026)
 
-Production-hardened Docker Compose stacks, Caddy 2.8 automatic HTTPS configs, 2 GB Linux swap protection, and Ubuntu 24.04 bootstrap scripts for running AI agents and workflow automation 24/7 without OOM crashes.
+Production-hardened Docker Compose stacks, Caddy 2.8 automatic HTTPS configs, hard virtual-key LLM budget guards, 2 GB Linux swap protection, and Ubuntu 24.04 bootstrap scripts for running AI agents, LiteLLM proxies, and workflow automation 24/7 without OOM crashes or runaway token bills.
 
-- **Interactive Cost & Docker Blueprint Generator**: https://nodebudget.dev/
+- **Interactive LLM API vs On-Demand GPU Cloud vs Local AI Box Break-Even Calculator**: https://nodebudget.dev/tools/llm-api-vs-local-vs-gpu/
+- **Interactive VPS Cost & 1-Click Docker Blueprint Generator**: https://nodebudget.dev/
 - **Container RAM, Swap & OOM Sizing Calculator**: https://nodebudget.dev/tools/ram-sizing/
 - **n8n / OpenClaw / Docker Error Decoder**: https://nodebudget.dev/tools/error-decoder/
 - **2026 First-Party Linux 6.8 VPS Telemetry Lab & JSON Dataset**: https://nodebudget.dev/benchmarks/
-- **Head-to-Head Comparisons**: [n8n vs Make vs Zapier](https://nodebudget.dev/compare/n8n-vs-make-vs-zapier/) · [RackNerd vs Hostinger vs DigitalOcean](https://nodebudget.dev/compare/racknerd-vs-hostinger-vs-digitalocean/) · [Beelink N100 vs Mac mini M4 vs VPS](https://nodebudget.dev/compare/beelink-n100-vs-mac-mini-m4-vs-vps/)
+- **Head-to-Head 2026 Comparisons**: [Local AI Box vs On-Demand GPU Cloud](https://nodebudget.dev/compare/local-ai-box-vs-gpu-cloud/) · [Best VPS for OpenClaw Hosting](https://nodebudget.dev/compare/best-vps-for-openclaw/) · [n8n vs Make vs Zapier](https://nodebudget.dev/compare/n8n-vs-make-vs-zapier/) · [RackNerd vs Hostinger vs DigitalOcean](https://nodebudget.dev/compare/racknerd-vs-hostinger-vs-digitalocean/) · [Strix Halo vs Mac mini M4 Pro vs VPS](https://nodebudget.dev/compare/beelink-n100-vs-mac-mini-m4-vs-vps/)
 
 ## Included Production Stacks
 
 | Directory | Stack | Key Production Safeguards |
 | --- | --- | --- |
+| `litellm-mcp-budget-guard/` | LiteLLM Proxy + PostgreSQL 16 + Redis 7 + Caddy 2.8 | Per-agent daily `$2–$5` virtual-key hard spend caps, frontier-to-cheap failover, Redis `allkeys-lru` cache, zero public DB/proxy ports |
 | `n8n-caddy-postgres/` | n8n Community + PostgreSQL 16 + Caddy 2.8 | Eliminates `SQLITE_BUSY`, automatic 7-day execution pruning (`EXECUTIONS_DATA_PRUNE=true`), automatic Let's Encrypt TLS |
 | `openclaw-24x7-vps/` | OpenClaw 24/7 AI Agent + Caddy 2.8 | 2 GB Linux swap, `NODE_OPTIONS=--max-old-space-size=2048`, container memory cap preventing Exit Code 137 OOM kills |
 | `ai-voice-receptionist-n8n-elevenlabs/` | n8n + PostgreSQL 16 + ElevenLabs Streaming Voice | Caddy `flush_interval -1` for sub-900ms streaming voice webhooks |
 | `benchmark-repro.sh` | Reproducible Linux VPS Telemetry Check | Measures kernel, CPU, `fdatasync` disk I/O, and live process RSS |
 
-## Quick Start (Ubuntu 24.04 LTS)
+## Quick Start (LiteLLM + MCP Budget Guard on Ubuntu 24.04)
 
 ```bash
 git clone https://github.com/a895047059/stackpilot-ai-docker-templates.git
-cd stackpilot-ai-docker-templates/n8n-caddy-postgres
+cd stackpilot-ai-docker-templates/litellm-mcp-budget-guard
 cp .env.example .env
-# Edit .env and Caddyfile with your domain & secrets
-bash install-ubuntu.sh
+# Edit .env with strong random secrets & your domain
+docker compose up -d
 ```
 
-## First-Party Linux 6.8 Telemetry Summary (2026-11-26)
+## Late-2026 Engineering Flagship Studies (NodeBudget)
 
-Measured on a live 3 vCPU Intel Xeon E5-2680 v4 KVM node (`Linux 6.8.0-147-generic`):
-- Sequential 64 MB `fdatasync` disk write: **490 MB/s**
-- `PostgreSQL 16` idle RSS: **31 MB**
-- `cloudflared` Zero-Trust HTTPS tunnel RSS: **39 MB**
-- `dockerd` + `containerd` combined RSS: **138 MB**
+All templates in this repository are backed by reproducible Linux 6.8 telemetry ([benchmark CLI repo](https://github.com/a895047059/nodebudget-vps-bench)):
 
-Download the full machine-readable telemetry dataset: https://nodebudget.dev/benchmarks/2026-11-telemetry.json
+- [Full Searchable Engineering Library (14 Curated Flagship Studies)](https://nodebudget.dev/guides/)
+- [DGX Spark $6,950 vs AMD Strix Halo 128GB vs Mac Studio M4 Max (2026 Buyer Audit)](https://nodebudget.dev/guides/dgx-spark-6950-vs-strix-halo-vs-mac-studio-2026/)
+- [Claude Code & Roo Code on Local Hardware vs GPU Cloud: 2026 Break-Even Math](https://nodebudget.dev/guides/claude-code-local-llm-vs-gpu-cloud-break-even/)
+- [Cut Agent Token Bills 80%: Self-Hosted LiteLLM Proxy + Progressive MCP Gateway on a VPS](https://nodebudget.dev/guides/litellm-mcp-gateway-vps-cut-agent-token-bills/)
+- [OpenClaw 2.0 vs Hermes Agent vs NanoClaw vs ZeroClaw (RAM, Isolation & Heartbeat Token Burn)](https://nodebudget.dev/guides/openclaw-vs-hermes-vs-nanoclaw-vs-zeroclaw/)
+- [Strix Halo 128GB (GMKtec EVO-X2) vs Mac mini M4 Pro 48GB (2026 70B VRAM Math)](https://nodebudget.dev/guides/strix-halo-128gb-vs-mac-mini-m4-pro-vs-claude-api/)
+- [Beelink EQ14 (Intel N150) vs Raspberry Pi 5 DRAM-Crisis BOM Audit](https://nodebudget.dev/guides/beelink-eq14-n150-vs-raspberry-pi-5-homelab-bom/)
+- [Oracle Cloud Free Tier Reclamation & Zero-Loss n8n Escape Guide](https://nodebudget.dev/guides/oracle-cloud-free-tier-reclamation-n8n-migration-guide/)
+- [Why 90% of 'Best VPS for n8n' Benchmarks Lie: Live 4K fsync & SQLite WAL Burst Study](https://nodebudget.dev/guides/why-cheap-vps-benchmarks-lie/)
+- [The AI Agent Billing Trap: Zapier & Make vs Self-Hosting](https://nodebudget.dev/guides/ai-agent-billing-trap-zapier-make-n8n/)
 
 ## License
 
 MIT License — maintained by [Yuanqiang Leng](https://nodebudget.dev/about/).
-
-## 2026 First-Party Engineering Lab Essays (NodeBudget)
-
-All templates in this repository are backed by reproducible measurements on a live Linux 6.8 KVM node ([benchmark CLI repo](https://github.com/a895047059/nodebudget-vps-bench)):
-
-- [Full Searchable Engineering Library (17 Essays & Field Guides)](https://nodebudget.dev/guides/)
-- [Why 90% of 'Best VPS for n8n' Benchmarks Lie: Live 4K fsync & SQLite WAL Burst Study](https://nodebudget.dev/guides/why-cheap-vps-benchmarks-lie/)
-- [The AI Agent Billing Trap: Zapier & Make vs Self-Hosting (And 3 Cases Not to Self-Host)](https://nodebudget.dev/guides/ai-agent-billing-trap-zapier-make-n8n/)
-- [Anatomy of a 03:14 UTC Exit Code 137 OOM Crash](https://nodebudget.dev/guides/anatomy-of-n8n-exit-137-oom-postmortem/)
-- [Caddy 2.8 vs Nginx vs Cloudflare Tunnel for AI Webhooks](https://nodebudget.dev/guides/caddy-vs-nginx-vs-cloudflare-tunnel-webhooks/)
-- [PostgreSQL 16 Tuning on a 4 GB VPS (6 Exact Flags)](https://nodebudget.dev/guides/postgres-16-tuning-4gb-vps-n8n/)
-- [Why I Retired Raspberry Pi 5 for a $169 Intel N100 Mini PC (Real BOM)](https://nodebudget.dev/guides/beelink-n100-vs-raspberry-pi-5-ai-homelab/)
-- [The Docker UFW Bypass Trap: 60-Second Port Audit](https://nodebudget.dev/guides/docker-security-hardening-ufw-bypass-myth/)
-- [Mac mini M4 Local LLMs (Ollama / MLX) vs Cloud APIs](https://nodebudget.dev/guides/local-llm-mac-mini-m4-vs-api-break-even/)
-- [n8n Redis Queue Mode & Multi-Worker Thresholds](https://nodebudget.dev/guides/n8n-queue-mode-redis-workers-when-to-upgrade/)
-- [Zero-Cost Encrypted Offsite Backups (pg_dump + age + Cloudflare R2)](https://nodebudget.dev/guides/encrypted-offsite-backups-n8n-postgres-r2/)
-- [Fixing OpenClaw / Headless Chromium 64 MB /dev/shm & Zombie PIDs](https://nodebudget.dev/guides/openclaw-memory-leak-browser-automation-limits/)
-- [Dissecting a 900 ms AI Voice Receptionist Latency Budget](https://nodebudget.dev/guides/ai-voice-agent-latency-budget-900ms/)
