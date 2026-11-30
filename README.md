@@ -3,6 +3,10 @@
 Production-hardened Docker Compose stacks, Caddy 2.8 automatic HTTPS configs, hard virtual-key LLM budget guards, 2 GB Linux swap protection, and Ubuntu 24.04 bootstrap scripts for running AI agents, LiteLLM proxies, and workflow automation 24/7 without OOM crashes or runaway token bills.
 
 - **Interactive LLM API vs On-Demand GPU Cloud vs Local AI Box Break-Even Calculator**: https://nodebudget.dev/tools/llm-api-vs-local-vs-gpu/
+- **Claude Max ($100/$200) Worth-It & Weekly Limit Calculator**: https://nodebudget.dev/tools/claude-max-worth-it-calculator/
+- **Local LLM VRAM & Mini PC Fit Checker (EQ14, M4 Pro, Strix Halo & GPUs)**: https://nodebudget.dev/tools/local-llm-vram-mini-pc-checker/
+- **MCP Tool-Schema Token Overhead & LiteLLM VPS Payback Calculator**: https://nodebudget.dev/tools/mcp-token-overhead-calculator/
+- **10 Hardware & Agent VPS Decision Spec Sheets**: https://nodebudget.dev/specs/
 - **Interactive VPS Cost & 1-Click Docker Blueprint Generator**: https://nodebudget.dev/
 - **Container RAM, Swap & OOM Sizing Calculator**: https://nodebudget.dev/tools/ram-sizing/
 - **n8n / OpenClaw / Docker Error Decoder**: https://nodebudget.dev/tools/error-decoder/
