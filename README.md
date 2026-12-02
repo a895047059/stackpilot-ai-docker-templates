@@ -26,7 +26,7 @@ Production-hardened Docker Compose stacks, Caddy 2.8 automatic HTTPS configs, ha
 ## Quick Start (LiteLLM + MCP Budget Guard on Ubuntu 24.04)
 
 ```bash
-git clone https://github.com/a895047059/stackpilot-ai-docker-templates.git
+git clone https://github.com/nodebudget/stackpilot-ai-docker-templates.git
 cd stackpilot-ai-docker-templates/litellm-mcp-budget-guard
 cp .env.example .env
 # Edit .env with strong random secrets & your domain
@@ -35,7 +35,7 @@ docker compose up -d
 
 ## Late-2026 Engineering Flagship Studies (NodeBudget)
 
-All templates in this repository are backed by reproducible Linux 6.8 telemetry ([benchmark CLI repo](https://github.com/a895047059/nodebudget-vps-bench)):
+All templates in this repository are backed by reproducible Linux 6.8 telemetry ([benchmark CLI repo](https://github.com/nodebudget/nodebudget-vps-bench)):
 
 - [Full Searchable Engineering Library (14 Curated Flagship Studies)](https://nodebudget.dev/guides/)
 - [DGX Spark $6,950 vs AMD Strix Halo 128GB vs Mac Studio M4 Max (2026 Buyer Audit)](https://nodebudget.dev/guides/dgx-spark-6950-vs-strix-halo-vs-mac-studio-2026/)
